@@ -1,1 +1,1 @@
-builder.Services.AddHostedService<HL7Listener>();
+MassTransitConfig.Configure(builder.Services, builder.Configuration);
