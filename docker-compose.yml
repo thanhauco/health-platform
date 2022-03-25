@@ -1,0 +1,38 @@
+version: '3.4'
+
+services:
+  patients.api:
+    image: ${DOCKER_REGISTRY-}patients.api
+    build:
+      context: .
+      dockerfile: Services/Patients/Patients.API/Dockerfile
+    depends_on:
+      - sql.data
+      - rabbitmq
+
+  appointments.api:
+    image: ${DOCKER_REGISTRY-}appointments.api
+    build:
+      context: .
+      dockerfile: Services/Appointments/Appointments.API/Dockerfile
+    depends_on:
+      - sql.data
+      - rabbitmq
+
+  identity.api:
+    image: ${DOCKER_REGISTRY-}identity.api
+    build:
+      context: .
+      dockerfile: Services/Identity/Identity.API/Dockerfile
+
+  healthportal:
+    image: ${DOCKER_REGISTRY-}healthportal
+    build:
+      context: .
+      dockerfile: Web/HealthPortal/Dockerfile
+
+  sql.data:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
