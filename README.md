@@ -1,10 +1,5 @@
 # Health Platform
 
-Comprehensive Healthcare Management System built with .NET 6 Microservices.
+![CI](https://github.com/thanhauco/health-platform/workflows/CI/badge.svg)
 
-## Architecture
-- Patients Service
-- Appointments Service
-- Identity Service
-- API Gateway
-- Blazor WebAssembly Portal
+Healthcare management system.
