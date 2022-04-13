@@ -1,0 +1,17 @@
+@page "/video/{RoomId}"
+@inject IJSRuntime JS
+
+<h3>Video Call</h3>
+<video id="localVideo" autoplay muted></video>
+<video id="remoteVideo" autoplay></video>
+
+@code {
+    [Parameter] public string RoomId { get; set; }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("startVideo");
+        }
+    }
+}
