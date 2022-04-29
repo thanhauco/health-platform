@@ -1,0 +1,16 @@
+@page "/dicom/{StudyId}"
+@inject IJSRuntime JS
+
+<h3>DICOM Viewer</h3>
+<div id="dicomImage"></div>
+
+@code {
+    [Parameter] public string StudyId { get; set; }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("loadDicom", StudyId);
+        }
+    }
+}
