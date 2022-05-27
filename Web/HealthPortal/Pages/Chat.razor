@@ -1,0 +1,10 @@
+@page "/chat"
+
+<div class="chat-window">
+    @foreach (var msg in messages)
+    {
+        <div class="message">@msg</div>
+    }
+</div>
+<input @bind="newMessage" />
+<button @onclick="Send">Send</button>
