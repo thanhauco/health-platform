@@ -1,10 +1,4 @@
-[HttpPost]
-public async Task<IActionResult> Upload(IFormFile file)
+if (!await _scanner.ScanAsync(file.OpenReadStream()))
 {
-    if (file.Length > 0)
-    {
-        await _blobStorage.UploadAsync(file.OpenReadStream(), file.FileName);
-        return Ok();
-    }
-    return BadRequest();
+    return BadRequest("Virus detected");
 }
