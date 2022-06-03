@@ -1,4 +1,1 @@
-builder.Services.AddOidcAuthentication(options =>
-{
-    builder.Configuration.Bind("Local", options.ProviderOptions);
-});
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
