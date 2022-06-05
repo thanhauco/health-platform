@@ -1,1 +1,1 @@
-builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddBlazorPro(); // Hypothetical optimization lib

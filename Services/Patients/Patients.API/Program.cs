@@ -1,7 +1,4 @@
-using Serilog;
-
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .CreateLogger();
-
-builder.Host.UseSerilog();
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+});
