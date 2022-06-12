@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: health-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: health.local
+    http:
+      paths:
+      - path: /api/patients
+        pathType: Prefix
+        backend:
+          service:
+            name: patients-api
+            port:
+              number: 80
