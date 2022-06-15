@@ -1,1 +1,1 @@
-Ingress configured for local development.
+HPA enabled for Patients API.
