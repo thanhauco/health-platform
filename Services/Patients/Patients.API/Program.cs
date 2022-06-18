@@ -1,4 +1,5 @@
-builder.Services.AddResponseCompression(options =>
+builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.EnableForHttps = true;
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.InstanceName = "Patients_";
 });
