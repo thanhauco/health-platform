@@ -1,6 +1,6 @@
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllers();
-builder.Services.AddDbContext<BillingContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddHangfire(x => x.UseSqlServerStorage(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddHangfireServer();
+
 var app = builder.Build();
-app.MapControllers();
-app.Run();
+app.UseHangfireDashboard();
+RecurringJob.AddOrUpdate<RecurringBillingJob>("billing-job", x => x.Execute(), Cron.Monthly);
