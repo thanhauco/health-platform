@@ -1,5 +1,2 @@
-builder.Services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
-    options.InstanceName = "Patients_";
-});
+app.UseHttpMetrics();
+app.MapMetrics();
