@@ -1,0 +1,12 @@
+{
+  "title": "Health Platform Dashboard",
+  "panels": [
+    {
+      "title": "Request Rate",
+      "type": "graph",
+      "targets": [
+        { "expr": "rate(http_requests_total[5m])" }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-HPA enabled for Patients API.
+Grafana dashboards added.
