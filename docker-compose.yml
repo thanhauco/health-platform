@@ -1,5 +1,4 @@
-  fluentd:
-    image: fluent/fluentd
+  jaeger:
+    image: jaegertracing/all-in-one:latest
     ports:
-      - "24224:24224"
-      - "24224:24224/udp"
+      - "16686:16686"
