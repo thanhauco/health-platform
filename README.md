@@ -1,1 +1,1 @@
-Grafana dashboards added.
+Linkerd service profiles added.
