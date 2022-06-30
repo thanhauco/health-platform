@@ -1,4 +1,9 @@
-  jaeger:
-    image: jaegertracing/all-in-one:latest
-    ports:
-      - "16686:16686"
+  postgres-primary:
+    image: postgres:13
+    environment:
+      POSTGRES_REPLICATION_MODE: master
+  postgres-replica:
+    image: postgres:13
+    environment:
+      POSTGRES_REPLICATION_MODE: slave
+      POSTGRES_MASTER_HOST: postgres-primary
