@@ -1,16 +1,1 @@
-{
-  "Routes": [
-    {
-      "DownstreamPathTemplate": "/api/{everything}",
-      "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "patients.api",
-          "Port": 80
-        }
-      ],
-      "UpstreamPathTemplate": "/api/patients/{everything}",
-      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
-    }
-  ]
-}
+{"RateLimitOptions": {"EnableRateLimiting": true, "Period": "1s", "PeriodTimespan": 1, "Limit": 100}}
