@@ -1,2 +1,1 @@
-builder.Services.AddHttpClient("PatientsAPI")
-    .AddTransientHttpErrorPolicy(p => p.CircuitBreakerAsync(5, TimeSpan.FromSeconds(30)));
+builder.Services.AddAntiforgery(options => options.HeaderName = "X-XSRF-TOKEN");
