@@ -1,1 +1,1 @@
-Load balancer configured.
+Blue-green deployment setup with Argo Rollouts.

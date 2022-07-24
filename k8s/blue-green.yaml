@@ -1,0 +1,11 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: patients-rollout
+spec:
+  replicas: 3
+  strategy:
+    blueGreen:
+      activeService: patients-active
+      previewService: patients-preview
+      autoPromotionEnabled: false
