@@ -1,1 +1,1 @@
-Blue-green deployment setup with Argo Rollouts.
+Canary analysis enabled with Flagger.
